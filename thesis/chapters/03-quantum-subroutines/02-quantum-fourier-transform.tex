@@ -1,18 +1,60 @@
 \section{量子フーリエ変換}
 \label{sec:quantum-fourier-transform}
 
-離散フーリエ変換を量子コンピュータで行うことを\textbf{量子フーリエ変換（QFT）}という．
-離散フーリエ変換を以下に定義する．
+$n\in\mathbb{Z}_{>0}$に対し，量子フーリエ変換（QFT）は次のユニタリな線形写像である．
+\[
+  \mathrm{QFT}\colon (\mathbb{C}^2)^{\otimes n}\to(\mathbb{C}^2)^{\otimes n},
+  \qquad \ket{\bm{x}}\longmapsto\ket{\bm{y}}.
+\]
+$j,k\in\{0,\ldots,2^n-1\}$，$x_j,y_k\in\mathbb{C}$として，入出力を計算基底で$\ket{\bm{x}}\coloneq\sum_{j=0}^{2^n-1}x_j\ket{j}$，$\ket{\bm{y}}\coloneq\sum_{k=0}^{2^n-1}y_k\ket{k}$と定義する．
+出力の確率振幅$y_k$は，離散フーリエ変換
+\begin{equation}
+  \label{eq:qft-output}
+  y_k \coloneq \frac{1}{\sqrt{2^n}}\sum_{j=0}^{2^n-1}x_j\exp\left(\mathrm{i}\frac{2\pi kj}{2^n}\right)
+\end{equation}
+で定義される．
+4量子ビットの場合の量子回路を図\ref{fig:qft-circuit}に示す．
+図中の位相ゲート$R_\ell\in\mathbb{C}^{2\times 2}$は，以下のように定義する．
 
-% \begin{defi}[離散フーリエ変換]
-% $N$を正の整数とし，$\omega_N\coloneq e^{2\pi\mathrm{i}/N}$とおく．
-% 複素数列$(a_0,\ldots,a_{N-1})$の離散フーリエ変換を
-% $(\widehat a_0,\ldots,\widehat a_{N-1})$と書き，各成分を
-% \begin{equation}
-%   \widehat a_k\coloneq\frac{1}{\sqrt N}
-%   \sum_{j=0}^{N-1}a_j\omega_N^{jk}
-%   \qquad (k=0,\ldots,N-1)
-%   \label{eq:dft-definition}
-% \end{equation}
-% で定める．
-% \end{defi}
+\[
+  R_\ell\coloneq
+  \begin{pmatrix}
+    1 & 0                         \\
+    0 & e^{2\pi\mathrm{i}/2^\ell}
+  \end{pmatrix}
+  \qquad \bigl(\ell\in\{2,3,4,\ldots,n\}\bigr)
+\]
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/quantum-fourier-transform/qft-circuit.pdf}
+  \caption{4量子ビットの量子フーリエ変換の量子回路．}
+  \label{fig:qft-circuit}
+\end{figure}
+
+出力状態$\ket{\bm{y}}$の定義に式\eqref{eq:qft-output}を代入すると
+\begin{align*}
+  \ket{\bm{y}}
+   & = \sum_{k=0}^{2^n-1}y_k\ket{k} \\
+   & = \frac{1}{\sqrt{2^n}}\sum_{k=0}^{2^n-1}\sum_{j=0}^{2^n-1}
+       x_j\exp\left(\mathrm{i}\frac{2\pi kj}{2^n}\right)\ket{k} \\
+   & = \sum_{j=0}^{2^n-1}x_j\left(
+       \frac{1}{\sqrt{2^n}}\sum_{k=0}^{2^n-1}
+       \exp\left(\mathrm{i}\frac{2\pi kj}{2^n}\right)\ket{k}\right)
+\end{align*}
+となる．
+したがって，QFTによる入出力の対応を次のように表せる．
+\[
+  \sum_{j=0}^{2^n-1}x_j\ket{j}
+  \xrightarrow{\mathrm{QFT}}
+  \sum_{j=0}^{2^n-1}x_j\left(
+       \frac{1}{\sqrt{2^n}}\sum_{k=0}^{2^n-1}
+       \exp\left(\mathrm{i}\frac{2\pi kj}{2^n}\right)\ket{k}\right).
+\]
+よって，各$j\in\{0,\ldots,2^n-1\}$に対する変換は
+\begin{equation}
+  \label{eq:qft-basis}
+  \ket{j}\xrightarrow{\mathrm{QFT}}
+  \frac{1}{\sqrt{2^n}}\sum_{k=0}^{2^n-1}
+  \exp\left(\mathrm{i}\frac{2\pi kj}{2^n}\right)\ket{k}
+\end{equation}
+となる．
