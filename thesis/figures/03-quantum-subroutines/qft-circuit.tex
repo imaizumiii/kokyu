@@ -1,0 +1,64 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage{braket}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=0.64cm,
+  y=0.76cm,
+  wire/.style={line width=0.8pt},
+  gate/.style={
+    draw, fill=white, line width=0.8pt,
+    minimum width=0.68cm, minimum height=0.62cm,
+    inner xsep=3pt, inner ysep=0pt,
+    font=\small
+  },
+  control dot/.style={circle, fill=black, inner sep=1.8pt},
+  omission/.style={fill=white, inner xsep=4pt, inner ysep=0pt}
+]
+  % The first three wires show the control for R_2 on the second qubit.
+  \foreach \height/\bit in {
+    5.6/j_1,4.56/j_2,3.52/j_3,1.85/j_{n-2},0.81/j_{n-1},-0.23/j_n
+  } {
+    \draw[wire] (0,\height) -- (22,\height);
+    \node[left] at (0,\height) {$\ket{\bit}$};
+    \foreach \position in {4.49,10.83,13.39} {
+      \node[omission] at (\position,\height) {$\cdots$};
+    }
+  }
+  \node at (0,2.68) {$\vdots$};
+
+  \foreach \position/\height in {0.75/5.6,8.45/4.56,14.65/0.81,17.15/-0.23} {
+    \node[gate] at (\position,\height) {$H$};
+  }
+
+  % Controlled phase rotations before the final reversal of the wire order.
+  \foreach \position/\controlHeight/\targetHeight/\phaseGate in {
+    2/4.56/5.6/R_2,
+    3.25/3.52/5.6/R_3,
+    5.8/0.81/5.6/R_{n-1},
+    7.2/-0.23/5.6/R_n,
+    9.7/3.52/4.56/R_2,
+    12.11/-0.23/4.56/R_{n-1},
+    15.9/-0.23/0.81/R_2
+  } {
+    \draw[wire] (\position,\controlHeight) -- (\position,\targetHeight);
+    \node[control dot] at (\position,\controlHeight) {};
+    \node[gate] at (\position,\targetHeight) {$\phaseGate$};
+  }
+
+  % Draw the swaps on the visible wires.
+  \draw[densely dashed, gray] (18.04,-0.63) -- (18.04,5.99);
+  \foreach \position/\topHeight/\bottomHeight in {
+    18.91/5.6/-0.23,
+    20.05/4.56/0.81,
+    21.19/3.52/1.85
+  } {
+    \draw[wire] (\position,\topHeight) -- (\position,\bottomHeight);
+    \foreach \height in {\topHeight,\bottomHeight} {
+      \draw[wire]
+        ({\position-0.15},{\height-0.13}) -- ({\position+0.15},{\height+0.13})
+        ({\position-0.15},{\height+0.13}) -- ({\position+0.15},{\height-0.13});
+    }
+  }
+\end{tikzpicture}
+\end{document}
