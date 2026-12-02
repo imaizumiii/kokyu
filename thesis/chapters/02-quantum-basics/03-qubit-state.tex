@@ -50,22 +50,22 @@
 $\ket{0}$と$\ket{1}$の\textbf{重ね合わせ状態}という．
 状態$\ket{\psi}$を計算基底で測定すると，結果は$0$または$1$のいずれかと確率的に決まる．
 結果$0$を得る確率は$|\alpha|^2$，結果$1$を得る確率は$|\beta|^2$である．
-このように，測定結果の確率を対応する確率振幅の絶対値の二乗で与える規則を\textbf{ボルンの規則}という．
+このように，測定結果の確率を対応する確率振幅の絶対値の2乗で与える規則を\textbf{ボルンの規則}という．
 式\eqref{eq:single-qubit-state-normalization}は，確率の総和が1になることを保証しており，\textbf{規格化条件}と呼ばれる．測定については，次節で観測量の概念を用いて詳しく述べる．
 
 \subsection{観測量}
 \label{subsec:observables}
 
-量子ビットの状態に関する情報を，$0$や$1$などの数値として取り出す操作を\textbf{測定}という．
-測定で得られる値は確率的に決まる．
-例えば，量子状態
-\begin{equation*}
-  \ket{\psi}=\frac{1}{\sqrt{2}}\bigl(\ket{0}+\ket{1}\bigr)
-\end{equation*}
-を計算基底で測定すると，測定結果は$0$が得られることもあるし，$1$が得られることもある．
-この量子状態の場合，それらの確率はそれぞれ$1/2$である．
-そこで，測定で得られる値の平均を，それぞれの値が得られる確率を用いて考える．
-まず，有限個の値をとる確率変数の期待値を定義する．
+% 量子ビットの状態に関する情報を，$0$や$1$などの数値として取り出す操作を\textbf{測定}という．
+% 測定で得られる値は確率的に決まる．
+% 例えば，量子状態
+% \begin{equation*}
+%   \ket{\psi}=\frac{1}{\sqrt{2}}\bigl(\ket{0}+\ket{1}\bigr)
+% \end{equation*}
+% を計算基底で測定すると，測定結果は$0$が得られることもあるし，$1$が得られることもある．
+% この量子状態の場合，それらの確率はそれぞれ$1/2$である．
+% そこで，測定で得られる値の平均を，それぞれの値が得られる確率を用いて考える．
+% まず，有限個の値をとる確率変数の期待値を定義する．
 
 \begin{defi}[期待値]
   \label{def:expectation}
@@ -92,7 +92,7 @@ $\ket{0}$と$\ket{1}$の\textbf{重ね合わせ状態}という．
   \label{def:classical-amplitude-vector}
   定義\ref{def:expectation}の確率$p_1,\ldots,p_N$に対し，ベクトル
   \begin{equation}
-    \bm{q}\coloneq
+    \ket{q}\coloneq
     \begin{pmatrix}
       \sqrt{p_1} \\
       \vdots     \\
@@ -104,7 +104,7 @@ $\ket{0}$と$\ket{1}$の\textbf{重ね合わせ状態}という．
   を，この確率分布を表す\textbf{振幅ベクトル}という．
 \end{defi}
 
-次に，確率変数$X$がとる値$x_1,\ldots,x_N$を対角成分に並べた行列$D_X$を考える．
+確率変数$X$がとる値$x_1,\ldots,x_N$を対角成分に並べた行列$D_X$を考える．
 \begin{equation}
   D_X\coloneq
   \begin{pmatrix}
@@ -118,94 +118,61 @@ $\ket{0}$と$\ket{1}$の\textbf{重ね合わせ状態}という．
 \end{equation}
 と定める．
 
-振幅ベクトル$\bm{q}$と対角行列$D_X$を用いると，式\eqref{eq:expectation-finite-distribution}の期待値は
+振幅ベクトル$\ket{q}$と対角行列$D_X$を用いると，式\eqref{eq:expectation-finite-distribution}の期待値は
 \begin{equation}
-  \langle X\rangle=\bm{q}^t D_X \bm{q}
+  \begin{aligned}[b]
+    \langle X\rangle
+      &=\sum_{i=1}^{N}p_i x_i\\
+      &=\sum_{i=1}^{N}\sqrt{p_i}\,x_i\sqrt{p_i}\\
+      &=\begin{pmatrix}\sqrt{p_1}&\cdots&\sqrt{p_N}\end{pmatrix}
+        \begin{pmatrix}x_1\sqrt{p_1}\\\vdots\\x_N\sqrt{p_N}\end{pmatrix}\\
+      &=\begin{pmatrix}\sqrt{p_1}&\cdots&\sqrt{p_N}\end{pmatrix}
+        D_X\begin{pmatrix}\sqrt{p_1}\\\vdots\\\sqrt{p_N}\end{pmatrix}\\
+      &=\bra{q}D_X\ket{q}
+  \end{aligned}
   \label{eq:classical-expectation-matrix-form}
 \end{equation}
-と書ける．
-実際に行列の積を計算すると，
-\begin{equation*}
-  \begin{aligned}
-    \bm{q}^t D_X \bm{q}
-     & =\sum_{i=1}^{N}\sqrt{p_i}\,x_i\sqrt{p_i} \\
-     & =\sum_{i=1}^{N}p_i x_i                   \\
-     & =\langle X\rangle
-  \end{aligned}
-\end{equation*}
-となる．
-この表示では，行列$D_X$が測定で得られる値を，ベクトル$\bm{q}$が各値をとる確率の平方根を表している．
+と表せる．
 
-量子状態の確率振幅は一般に複素数なので，$\bm{q}$に代わる\textbf{複素振幅ベクトル}を
+量子状態の確率振幅は一般に複素数であるため，$\ket{q}$に代わる\textbf{複素振幅ベクトル}を
 \begin{equation}
-  \bm{\alpha}\coloneq
+  \ket{\alpha}\coloneq
   \begin{pmatrix}\alpha_1\\\vdots\\\alpha_N\end{pmatrix}
   \in\mathbb C^N,
   \qquad
-  \bm{\alpha}^{\dagger}\bm{\alpha}
+  \braket{\alpha|\alpha}
   =\sum_{i=1}^{N}|\alpha_i|^2=1
   \label{eq:complex-amplitude-vector}
 \end{equation}
 とする．
-
-次に，測定する量を表す行列として，エルミート行列$O\in\mathbb C^{N\times N}$を考える．
-スペクトル定理より，$O$の固有値$o_1,\ldots,o_N$は実数であり，
-正規直交である固有ベクトル$\bm{v}_1,\ldots,\bm{v}_N \in \mathbb C^N$を選べる．
-このとき，
+測定する量を表す行列として，エルミート行列$O\in\mathbb C^{N\times N}$を考える．
+$O$の固有値を$o_1,\ldots,o_N \in \mathbb{R}$とし，
+正規直交である固有ベクトル$\ket{u_1},\ldots,\ket{u_N}\in\mathbb C^N$とする．
+このとき，定理\ref{theo:spectral-decomposition}より
 \begin{equation*}
-  O\bm{v}_i=o_i\bm{v}_i
-  \qquad(i=1,\ldots,N)
+  O=\sum_{i=1}^{N}o_i\ket{u_i}\bra{u_i}
 \end{equation*}
 である．
-ベクトル$\bm{\alpha}$をこの固有ベクトルで展開すると，
+また，定理\ref{theo:orthonormal-basis-expansion}より，ベクトル$\ket{\alpha}$をこれらの固有ベクトル$\ket{u_1},\ldots,\ket{u_N}$で
 \begin{equation}
-  \bm{\alpha}=\sum_{i=1}^{N} (\bm{v}_i^{\dagger}\bm{\alpha}) \bm{v}_i,
+  \ket{\alpha}=\sum_{i=1}^{N}\braket{u_i|\alpha}\ket{u_i},
   \label{eq:state-in-observable-eigenbasis}
 \end{equation}
-と書ける．
-規格化条件より，$\sum_{i=1}^{N}|\bm{v}_i^{\dagger}\bm{\alpha}|^2=1$とする．
-
-式\eqref{eq:classical-expectation-matrix-form}の$\bm{q}$を$\bm{\alpha}$，$D_X$を$O$に置き換える．
-複素数を扱うため，転置の代わりに共役転置を用いる．
-
+と表す．
+規格化条件より，$\sum_{i=1}^{N}\bigl|\braket{u_i|\alpha}\bigr|^2=1$とする．
+式\eqref{eq:classical-expectation-matrix-form}の$\bra{q}$，$D_X$，$\ket{q}$を，それぞれ
+$\bra{\alpha}$，$O$，$\ket{\alpha}$に置き換える．
 \begin{align*}
-  \bm{\alpha}^{\dagger}O\bm{\alpha}
-  &=\left(\sum_{i=1}^{N}(\bm{v}_i^{\dagger}\bm{\alpha})\bm{v}_i\right)^{\dagger}O
-    \left(\sum_{j=1}^{N}(\bm{v}_j^{\dagger}\bm{\alpha})\bm{v}_j\right)\\
-  &=\left(\sum_{i=1}^{N}\bm{v}_i^{\dagger}(\bm{v}_i^{\dagger}\bm{\alpha})^{\dagger}\right)O
-    \left(\sum_{j=1}^{N}(\bm{v}_j^{\dagger}\bm{\alpha})\bm{v}_j\right)\\
-  &=\left(\sum_{i=1}^{N}\overline{\bm{v}_i^{\dagger}\bm{\alpha}}\bm{v}_i^{\dagger}\right)O
-    \left(\sum_{j=1}^{N}(\bm{v}_j^{\dagger}\bm{\alpha})\bm{v}_j\right)\\
-  \intertext{次に，行列$O$を各項に作用させ，固有方程式$O\bm{v}_j=o_j\bm{v}_j$を用いる．}
-  &=\left(\sum_{i=1}^{N}\overline{\bm{v}_i^{\dagger}\bm{\alpha}}\bm{v}_i^{\dagger}\right)
-    \left(\sum_{j=1}^{N}O\bigl((\bm{v}_j^{\dagger}\bm{\alpha})\bm{v}_j\bigr)\right)\\
-  &=\left(\sum_{i=1}^{N}\overline{\bm{v}_i^{\dagger}\bm{\alpha}}\bm{v}_i^{\dagger}\right)
-    \left(\sum_{j=1}^{N}(\bm{v}_j^{\dagger}\bm{\alpha})o_j\bm{v}_j\right)\\
-  \intertext{二つの和の積を展開し，スカラーを内積の前にまとめる．}
-  &=\sum_{i=1}^{N}\sum_{j=1}^{N}
-    \overline{\bm{v}_i^{\dagger}\bm{\alpha}}\bm{v}_i^{\dagger}
-    \bigl((\bm{v}_j^{\dagger}\bm{\alpha})o_j\bm{v}_j\bigr)\\
-  &=\sum_{i=1}^{N}\sum_{j=1}^{N}
-    \overline{\bm{v}_i^{\dagger}\bm{\alpha}}
-    (\bm{v}_j^{\dagger}\bm{\alpha})o_j(\bm{v}_i^{\dagger}\bm{v}_j)\\
-  \intertext{正規直交性より，$\bm{v}_i^{\dagger}\bm{v}_j$は$i=j$のとき$1$，$i\ne j$のとき$0$であるので}
-  &=\sum_{i=1}^{N}
-    \overline{\bm{v}_i^{\dagger}\bm{\alpha}}
-    (\bm{v}_i^{\dagger}\bm{\alpha})o_i\cdot 1\\
-  &=\sum_{i=1}^{N}|\bm{v}_i^{\dagger}\bm{\alpha}|^2o_i
+  \bra{\alpha}O\ket{\alpha}
+  &=\bra{\alpha}\left(\sum_{i=1}^{N}o_i\ket{u_i}\bra{u_i}\right)\ket{\alpha}\\
+  &=\sum_{i=1}^{N}o_i\braket{\alpha|u_i}\braket{u_i|\alpha}\\
+  &=\sum_{i=1}^{N}o_i\overline{\braket{u_i|\alpha}}\,\braket{u_i|\alpha}\\
+  &=\sum_{i=1}^{N}o_i\bigl|\braket{u_i|\alpha}\bigr|^2
 \end{align*}
 となる．
-ここで，$p_i\coloneq|\bm{v}_i^{\dagger}\bm{\alpha}|^2$とおく．
-このとき，先の和は定義\ref{def:expectation}より測定結果の期待値を表す．
-この期待値を$\langle O\rangle$と書くと，
-\begin{equation}
-  \langle O\rangle
-  =\sum_{i=1}^{N}p_i o_i
-  =\bm{\alpha}^{\dagger}O\bm{\alpha}
-  \label{eq:observable-expectation}
-\end{equation}
-である．
-
+したがって$\bra{\alpha}O\ket{\alpha}$は定義\ref{def:expectation}より測定結果の期待値を表す．
+この期待値を$\langle O\rangle$と書く．
+測定される値は$O$の固有値$o_i$のいずれかであり，その確率は$p_i\coloneq\bigl|\braket{u_i|\alpha}\bigr|^2$で与えられる．
 測定する量に対応するエルミート行列$O$を\textbf{観測量}という．
 
 % \begin{defi}[射影演算子]
@@ -219,14 +186,14 @@ $\ket{0}$と$\ket{1}$の\textbf{重ね合わせ状態}という．
 % を満たすとき，$P$を\textbf{射影演算子}という．
 % \end{defi}
 
-% 条件$P^2=P$は，一度$P$を作用させたベクトルに再び$P$を作用させても，
+% 条件$P^2=P$は，1回$P$を作用させたベクトルに再び$P$を作用させても，
 % 結果が変わらないことを表す．
-% 任意のベクトル$\ket{\psi}\in\mathbb C^d$に対し，この二つの条件により，
+% 任意のベクトル$\ket{\psi}\in\mathbb C^d$に対し，この2つの条件により，
 % $P\ket{\psi}$と$\ket{\psi}-P\ket{\psi}$は互いに直交する．
 % この意味で，$P$はベクトルからある部分空間に属する成分を取り出す働きをもつ．
 
 % \begin{defi}[射影測定]
-% 計算基底での測定は，次の二つの射影演算子で記述される．
+% 計算基底での測定は，次の2つの射影演算子で記述される．
 % \begin{equation*}
 %   P_0\coloneq\ket{0}\bra{0}=\begin{pmatrix}1&0\\0&0\end{pmatrix},
 %   \qquad
@@ -235,7 +202,7 @@ $\ket{0}$と$\ket{1}$の\textbf{重ね合わせ状態}という．
 % この測定を，計算基底での\textbf{射影測定}という．
 % \end{defi}
 
-% 行列$P_0,P_1$は，$j=0,1$について$P_j^2=P_j$および$P_j^{\dagger}=P_j$を満たすので，
+% 行列$P_0,P_1$は，$j=0,1$について$P_j^2=P_j$および$P_j^{\dagger}=P_j$を満たすため，
 % 射影演算子である．
 % 測定前の状態$\ket{\psi}=\alpha\ket{0}+\beta\ket{1}$に作用させると，
 % \begin{equation*}
@@ -262,7 +229,7 @@ $\ket{0}$と$\ket{1}$の\textbf{重ね合わせ状態}という．
 \label{subsec:bloch-sphere}
 
 量子ビットの状態$\ket{\psi} = \alpha\ket{0} + \beta\ket{1}$は，ブロッホ球と呼ばれる単位球面上の点として表すことができる．
-複素数$\alpha, \beta$は規格化条件\eqref{eq:single-qubit-state-normalization}を満たすので，$\theta \in [0,\pi]$を選んで
+複素数$\alpha, \beta$は規格化条件\eqref{eq:single-qubit-state-normalization}を満たすため，$\theta \in [0,\pi]$を選んで
 \begin{equation*}
   |\alpha| = \cos\frac{\theta}{2}, \qquad |\beta| = \sin\frac{\theta}{2}
 \end{equation*}

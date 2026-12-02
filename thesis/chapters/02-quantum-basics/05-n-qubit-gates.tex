@@ -10,7 +10,7 @@ $n$量子ビット系の量子状態に作用させるユニタリ写像のこ�
 \begin{equation*}
   U\ket{\psi}\otimes V\ket{\phi} = (U\otimes V)(\ket{\psi}\otimes\ket{\phi})
 \end{equation*}
-なので，複合系に対する量子ゲートの作用は$U\otimes V$の形で表されることがわかる．
+が成り立つ．したがって，複合系に対する量子ゲートの作用は$U\otimes V$の形で表されることがわかる．
 
 $\ket{\psi}$のみに$U$を作用させ，$\ket{\phi}$には何も作用させないような場合も，恒等写像$I$を用いて次のように表せる．
 \[
@@ -40,7 +40,7 @@ $\ket{\psi}$のみに$U$を作用させ，$\ket{\phi}$には何も作用させ�
 
 \subsection{SWAPゲート}
 \begin{defi}[SWAPゲート]
-SWAPゲートは，二つの量子ビットの状態を入れ替える量子ゲートである． 計算基底を用いると，SWAPゲートはブラケット表記で次のように表される．
+SWAPゲートは，2つの量子ビットの状態を入れ替える量子ゲートである． 計算基底を用いると，SWAPゲートはブラケット表記で次のように表される．
 \[
   \text{SWAP}
   \coloneq \ket{00}\bra{00}+\ket{10}\bra{01}
@@ -53,7 +53,7 @@ SWAPゲートは，二つの量子ビットの状態を入れ替える量子ゲ�
   =\sum_{i,j\in\{0,1\}}\ket{ji}\braket{ij|ab}
   =\ket{ba}
 \]
-なので，$\ket{\psi}=\alpha\ket{0}+\beta\ket{1}$，$\ket{\phi}=\gamma\ket{0}+\delta\ket{1}$とすると
+が成り立つ．この式を用いて，$\ket{\psi}=\alpha\ket{0}+\beta\ket{1}$，$\ket{\phi}=\gamma\ket{0}+\delta\ket{1}$とすると
 \begin{align*}
   \text{SWAP}(\ket{\psi}\otimes\ket{\phi})
    & =\text{SWAP}\bigl(\alpha\gamma\ket{00}+\alpha\delta\ket{01}
@@ -63,12 +63,12 @@ SWAPゲートは，二つの量子ビットの状態を入れ替える量子ゲ�
    & =(\gamma\ket{0}+\delta\ket{1})\otimes(\alpha\ket{0}+\beta\ket{1}) \\
    & =\ket{\phi}\otimes\ket{\psi}
 \end{align*}
-となり，二つの量子ビットの状態が入れ替わることがわかる．
+となり，2つの量子ビットの状態が入れ替わることがわかる．
 
 \subsection{Toffoliゲート}
 \begin{defi}[Toffoliゲート]
-Toffoliゲートは，二つの制御量子ビットがともに$\ket{1}$のときにのみ，三つ目のターゲット量子ビットに$X$ゲートを作用させる量子ゲートである．
-最初の二つの量子ビットを制御量子ビット，三つ目をターゲット量子ビットとすると，ディラック表記では
+Toffoliゲートは，2つの制御量子ビットがともに$\ket{1}$のときにのみ，3つ目のターゲット量子ビットに$X$ゲートを作用させる量子ゲートである．
+最初の2つの量子ビットを制御量子ビット，3つ目をターゲット量子ビットとすると，ディラック表記では
 \[
   \text{Toffoli}
   \coloneq \bigl(\ket{00}\bra{00}+\ket{01}\bra{01}+\ket{10}\bra{10}\bigr)\otimes I
@@ -76,7 +76,7 @@ Toffoliゲートは，二つの制御量子ビットがともに$\ket{1}$のと�
 \]
 と表される．
 \end{defi}
-二つの制御量子ビットの状態をそれぞれ
+2つの制御量子ビットの状態をそれぞれ
 $\ket{\psi}=\alpha\ket{0}+\beta\ket{1}$，
 $\ket{\phi}=\gamma\ket{0}+\delta\ket{1}$とすると，任意のターゲット量子ビットの状態$\ket{\chi}$に対して，Toffoliゲートの作用は次のようになる．
 \begin{align*}
@@ -86,7 +86,7 @@ $\ket{\phi}=\gamma\ket{0}+\delta\ket{1}$とすると，任意のターゲット�
    & \quad+\beta\gamma\ket{10}\otimes\ket{\chi}
   +\beta\delta\ket{11}\otimes X\ket{\chi}
 \end{align*}
-となる．したがって，二つの制御量子ビットがともに$\ket{1}$である成分$\ket{11}$に限り，ターゲット量子ビットが反転する．
+となる．したがって，2つの制御量子ビットがともに$\ket{1}$である成分$\ket{11}$に限り，ターゲット量子ビットが反転する．
 
 \subsection{量子オラクル}
 内部でどのように計算しているかを考えず，入力と出力の関係だけに注目して扱う関数を\textbf{ブラックボックス関数}という．

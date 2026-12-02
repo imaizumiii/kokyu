@@ -1,6 +1,6 @@
 # 第5章「まとめ」詳細設計
 
-状態：本文初稿を作成済み。第2〜4章の最終修正後に記号と参照を再確認する。
+状態：現行の出力には章見出しを表示する。各節は第2〜4章の原稿に合わせて執筆する。
 
 ## 章の役割
 
@@ -54,8 +54,8 @@
 | ファイル | 内容 | 予定ラベル |
 | --- | --- | --- |
 | `chapter.tex` | 章見出しと節ファイルの読込み | `chap:conclusion` |
-| `01-results.tex` | 5.1 本論文で示したこと | `sec:conclusion-results` |
-| `02-conditions-and-future-work.tex` | 5.2 成立条件と残された課題 | `sec:conditions-future-work` |
+| `01-results.tex`（作成予定） | 5.1 本論文で示したこと | `sec:conclusion-results` |
+| `02-conditions-and-future-work.tex`（作成予定） | 5.2 成立条件と残された課題 | `sec:conditions-future-work` |
 
 ## 出典の扱い
 

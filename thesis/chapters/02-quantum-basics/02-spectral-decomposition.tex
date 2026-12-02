@@ -51,7 +51,7 @@
   が成り立つ．よって，任意の$j\in\{1,\ldots,n\}$に対して，$A\ket{v_j}=\lambda_j\ket{v_j}$である．
 
   $P$は正則であるから，定理\ref{theo:invertible-column-basis}より，$\{\ket{v_1},\ldots,\ket{v_n}\}$は$\mathbb C^n$の基底である．
-  この基底は線形独立なので，任意の$j\in\{1,\ldots,n\}$に対して$\ket{v_j}\ne0$であり，$\ket{v_j}$は固有値$\lambda_j$に属する固有ベクトルである．
+  この基底は線形独立であるため，任意の$j\in\{1,\ldots,n\}$に対して$\ket{v_j}\ne0$であり，$\ket{v_j}$は固有値$\lambda_j$に属する固有ベクトルである．
   よって，$A$には線形独立な$n$個の固有ベクトルが存在する．
 \end{proof}
 
@@ -96,8 +96,8 @@ $\mathbb C^n$の正規直交基底となる．この方法を\textbf{グラム�
     (U^\dagger U)_{ij}=\braket{u_i|u_j}=\delta_{ij}
     \qquad (\because\, \text{列ベクトルの正規直交性})
   \end{equation*}
-  なので，$U^\dagger U=I_n$である．
-  $U U^\dagger=I_n$も同様に成り立つので，$U$はユニタリ行列である．
+  が成り立つため，$U^\dagger U=I_n$である．
+  $U U^\dagger=I_n$も同様に成り立つため，$U$はユニタリ行列である．
 \end{proof}
 
 \begin{theo}[正規行列の対角化可能性]
@@ -117,7 +117,7 @@ $\mathbb C^n$の正規直交基底となる．この方法を\textbf{グラム�
   \begin{equation*}
     U=\bigl(\ket{\lambda_1}\ \ket{\lambda_2}\ \cdots\ \ket{\lambda_n}\bigr)\in\mathbb C^{n\times n}
   \end{equation*}
-  とおく．列ベクトルが正規直交しているので，$U$はユニタリ行列であり，$U^{-1}=U^\dagger$である．
+  とおく．列ベクトルが正規直交しているため，$U$はユニタリ行列であり，$U^{-1}=U^\dagger$である．
   行列$U^\dagger AU$の第$1$行のうち第$2$成分以降を$\bra{b}\in\mathbb C^{1\times(n-1)}$とし，
   その共役転置を$\ket{b}\in\mathbb C^{n-1}$とする．
   同じ行列から第$1$行と第$1$列を除いた部分を$A'\in\mathbb C^{(n-1)\times(n-1)}$とする．つまり
@@ -167,7 +167,7 @@ $\mathbb C^n$の正規直交基底となる．この方法を\textbf{グラム�
           \lambda_1\ket{b} & \ket{b}\bra{b}+{A'}^\dagger A'
         \end{pmatrix}．
   \end{equation*}
-  行列$A$は正規行列なので，これら二つの行列は等しい．
+  行列$A$は正規行列であるため，これら2つの行列は等しい．
   左上の成分を比べると$\braket{b|b}=0$であり，$\ket{b}=\bm 0$である．
   このとき，右下のブロックを比べると$A'{A'}^\dagger={A'}^\dagger A'$となる．
   したがって，$A'$は正規行列であり，
@@ -188,8 +188,8 @@ $\mathbb C^n$の正規直交基底となる．この方法を\textbf{グラム�
       &=\begin{pmatrix}\lambda_1&\bm 0^t\\\bm 0&(U')^\dagger A'U'\end{pmatrix}\\
       &=\begin{pmatrix}\lambda_1&\bm 0^t\\\bm 0&\Lambda'\end{pmatrix}．
   \end{align*}
-  行列$U'''=UU''\in\mathbb C^{n\times n}$はユニタリ行列の積なのでユニタリ行列である．
-  左辺は$(U''')^\dagger AU'''$に等しいので，$A$は$U'''$で対角化できる．
+  行列$U'''=UU''\in\mathbb C^{n\times n}$はユニタリ行列の積であるため，ユニタリ行列である．
+  左辺は$(U''')^\dagger AU'''$に等しいため，$A$は$U'''$で対角化できる．
 \end{proof}
 
 \subsection{正規行列のスペクトル分解}
@@ -197,7 +197,7 @@ $\mathbb C^n$の正規直交基底となる．この方法を\textbf{グラム�
 \begin{theo}[正規行列の固有ベクトルの直交性]
   \label{theo:normal-eigenvector-orthogonality}
   任意の正の整数$n$と任意の$n$次正規行列$A\in\mathbb C^{n\times n}$に対し，
-  $A$の異なる二つの固有値$\lambda,\mu\in\mathbb C$を任意に取る．
+  $A$の異なる2つの固有値$\lambda,\mu\in\mathbb C$を任意に取る．
   それぞれの固有値に属する任意の固有ベクトル$\ket{u},\ket{v}\in\mathbb C^n$に対して，
   \begin{equation*}
     \braket{u|v}=0
@@ -226,25 +226,63 @@ $\mathbb C^n$の正規直交基底となる．この方法を\textbf{グラム�
       &=\bra{u}A\ket{v} \qquad (\because\, A\ket{v}=\mu\ket{v})\\
       &=\lambda\braket{u|v} \qquad (\because\, \bra{u}A=\lambda\bra{u})．
   \end{align*}
-  ゆえに，$(\mu-\lambda)\braket{u|v}=0$である．仮定より$\mu\ne\lambda$なので，
+  ゆえに，$(\mu-\lambda)\braket{u|v}=0$である．仮定より$\mu\ne\lambda$であるため，
   \begin{equation*}
     \braket{u|v}=0
   \end{equation*}
 \end{proof}
 
+\begin{theo}[正規直交基底による展開]
+  \label{theo:orthonormal-basis-expansion}
+  $\{\ket{u_1},\ldots,\ket{u_n}\}$を$\mathbb C^n$の正規直交基底とする．
+  任意のベクトル$\ket{x}\in\mathbb C^n$は，
+  \begin{equation*}
+    \ket{x}=\sum_{j=1}^{n}\ket{u_j}\braket{u_j|x}
+  \end{equation*}
+  と表せる．
+\end{theo}
+
+\begin{proof}
+  $\{\ket{u_1},\ldots,\ket{u_n}\}$は$\mathbb C^n$の基底であるから，
+  任意の$\ket{x}\in\mathbb C^n$は，ある係数$c_k\in\mathbb C$（$k=1,\ldots,n$）を用いて
+  $\ket{x}=\sum_{k=1}^{n}c_k\ket{u_k}$と表せる．
+  任意の$j\in\{1,\ldots,n\}$に対して，
+  \begin{equation*}
+    \braket{u_j|x}
+      =\sum_{k=1}^{n}c_k\braket{u_j|u_k}
+      =\sum_{k=1}^{n}c_k\delta_{jk}=c_j
+  \end{equation*}
+  が成り立つ．すなわち，$c_j=\braket{u_j|x}$であるから，$\ket{x}=\sum_{j=1}^{n}c_j\ket{u_j}=\sum_{j=1}^{n}\ket{u_j}\braket{u_j|x}$が得られる．
+\end{proof}
+
 \begin{theo}[正規行列のスペクトル分解]
   \label{theo:spectral-decomposition}
-  正規行列$A\in\mathbb C^{n\times n}$は正規直交基底をもつ．
-  その一つを$\{\ket{u_1},\ldots,\ket{u_n}\}$とし，$\ket{u_j}$に対応する固有値を$\lambda_j$とする．
-  このとき，
+  正規行列$A\in\mathbb C^{n\times n}$の固有ベクトルからなる$\mathbb C^n$の正規直交基底が存在する．
+  そのような基底を$\{\ket{u_1},\ldots,\ket{u_n}\}$とし，
+  $\ket{u_j}$が属する固有値を$\lambda_j$とする．
+  このとき，行列$A$は
   \begin{equation*}
     A=\sum_{j=1}^{n}\lambda_j\ket{u_j}\bra{u_j}
   \end{equation*}
-  と表せる．また，各固有値$\lambda$について$V_\lambda$への直交射影を$P_\lambda$とすると，
-  \begin{equation*}
-    P_\lambda=\sum_{j:\,\lambda_j=\lambda}\ket{u_j}\bra{u_j},
-    \qquad
-    A=\sum_{\lambda\in\operatorname{Spec}(A)}\lambda P_\lambda
-  \end{equation*}
-  となる．これを$A$の\textbf{スペクトル分解}という．
+  と表せる．この表示を$A$の\textbf{スペクトル分解}という．
 \end{theo}
+
+\begin{proof}
+  定理\ref{theo:normal-diagonalizability}の対角化に用いるユニタリ行列の列ベクトルは，
+  $A$の固有ベクトルからなる$\mathbb C^n$の正規直交基底をなす．
+  そのような基底$\{\ket{u_1},\ldots,\ket{u_n}\}$を任意に取る．
+  定理\ref{theo:orthonormal-basis-expansion}より，任意の$\ket{x}\in\mathbb C^n$に対して，
+  \begin{equation*}
+    \ket{x}=\sum_{j=1}^{n}\ket{u_j}\braket{u_j|x}
+      =\left(\sum_{j=1}^{n}\ket{u_j}\bra{u_j}\right)\ket{x}
+  \end{equation*}
+  が成り立つ．したがって，
+  \begin{equation*}
+    \sum_{j=1}^{n}\ket{u_j}\bra{u_j} = I_n
+  \end{equation*}
+  と表せる．両辺に左から$A$を掛け，$A\ket{u_j}=\lambda_j\ket{u_j}$を用いると，
+  \begin{equation*}
+    A=AI_n=\sum_{j=1}^{n}A\ket{u_j}\bra{u_j}
+      =\sum_{j=1}^{n}\lambda_j\ket{u_j}\bra{u_j}．\qedhere
+  \end{equation*}
+\end{proof}

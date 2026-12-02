@@ -1,6 +1,6 @@
 # 第3章「HHLに必要な量子サブルーチン」詳細設計
 
-状態：3.1〜3.4の本文初稿を作成済み。既存のQFT・QPE・振幅増幅を採用範囲へ整理し、3.4を追加した。
+状態：現行本文は3.1「量子フーリエ変換」、3.2「量子位相推定」、3.3「グローバーのアルゴリズム」。行列指数関数は第4章4.2で扱う。以下の設計には、現行本文に採用していない当初の案も含む。
 
 ## 章の役割
 
@@ -203,15 +203,14 @@ e^{iAt}=\sum_j e^{i\lambda_jt}|u_j\rangle\langle u_j|
 
 ## 原稿ファイル設計
 
-| ファイル | 内容 | 予定ラベル |
+| ファイル | 内容 | ラベル |
 | --- | --- | --- |
 | `chapter.tex` | 章見出しと節ファイルの読込み | `chap:quantum-subroutines` |
-| `01-quantum-fourier-transform.tex` | 3.1 | `sec:qft` |
-| `02-quantum-phase-estimation.tex` | 3.2 | `sec:qpe` |
-| `03-amplitude-amplification.tex` | 3.3 | `sec:amplitude-amplification` |
-| `04-matrix-exponential.tex` | 3.4 | `sec:matrix-exponential` |
+| `01-quantum-fourier-transform.tex` | 3.1 量子フーリエ変換 | `sec:quantum-fourier-transform` |
+| `02-quantum-phase-estimation.tex` | 3.2 量子位相推定 | `sec:quantum-phase-estimation` |
+| `03-grover-algorithm.tex` | 3.3 グローバーのアルゴリズム | `sec:grover-algorithm` |
 
-既存の `01-role-of-subroutines.tex`、`05-connection-to-hhl.tex`、`06-summary.tex` の内容は、本文再構成時に章導入・各節末・第4章へ必要なものだけを移す。詳細設計の段階では削除しない。
+Bernstein-Vaziraniの原稿と回路図は [archive/bernstein-vazirani](../../archive/bernstein-vazirani/) に保管している。
 
 ## 主な出典
 

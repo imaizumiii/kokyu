@@ -1,0 +1,219 @@
+\section{量子フーリエ変換}
+\label{sec:quantum-fourier-transform}
+
+$n\in\mathbb{Z}_{>0}$に対し，量子フーリエ変換（QFT）は次のユニタリな線形写像である．
+\[
+  \mathrm{QFT}\colon (\mathbb{C}^2)^{\otimes n}\to(\mathbb{C}^2)^{\otimes n},
+  \qquad \ket{\bm{x}}\longmapsto\ket{\bm{y}}.
+\]
+$j,k\in\{0,\ldots,2^n-1\}$，$x_j,y_k\in\mathbb{C}$として，入出力を計算基底で$\ket{\bm{x}}\coloneq\sum_{j=0}^{2^n-1}x_j\ket{j}$，$\ket{\bm{y}}\coloneq\sum_{k=0}^{2^n-1}y_k\ket{k}$と定義する．
+出力の確率振幅$y_k$は，離散フーリエ変換
+\begin{equation}
+  \label{eq:qft-output}
+  y_k \coloneq \frac{1}{\sqrt{2^n}}\sum_{j=0}^{2^n-1}x_j\exp\left(\mathrm{i}\frac{2\pi kj}{2^n}\right)
+\end{equation}
+で定義される．
+
+\subsection{出力状態の式変形}
+出力状態$\ket{\bm{y}}$を次のように変形する．
+\begin{align*}
+  \ket{\bm{y}}
+   & = \sum_{k=0}^{2^n-1}y_k\ket{k} \\
+   & = \frac{1}{\sqrt{2^n}}\sum_{k=0}^{2^n-1}\sum_{j=0}^{2^n-1}
+       x_j\exp\left(\mathrm{i}\frac{2\pi kj}{2^n}\right)\ket{k} \\
+   & = \sum_{j=0}^{2^n-1}x_j\left(
+       \frac{1}{\sqrt{2^n}}\sum_{k=0}^{2^n-1}
+       \exp\left(\mathrm{i}\frac{2\pi kj}{2^n}\right)\ket{k}\right)
+\end{align*}
+したがって，QFTによる入出力の対応を次のように表せる．
+\[
+  \sum_{j=0}^{2^n-1}x_j\ket{j}
+  \xrightarrow{\mathrm{QFT}}
+  \sum_{j=0}^{2^n-1}x_j\left(
+       \frac{1}{\sqrt{2^n}}\sum_{k=0}^{2^n-1}
+       \exp\left(\mathrm{i}\frac{2\pi kj}{2^n}\right)\ket{k}\right).
+\]
+よって，各$j\in\{0,\ldots,2^n-1\}$に対する変換は
+\begin{equation}
+  \label{eq:qft-basis}
+  \ket{j}\xrightarrow{\mathrm{QFT}}
+  \frac{1}{\sqrt{2^n}}\sum_{k=0}^{2^n-1}
+  \exp\left(\mathrm{i}\frac{2\pi kj}{2^n}\right)\ket{k}
+\end{equation}
+となる．
+
+式\eqref{eq:qft-basis}の出力を1量子ビット状態のテンソル積に書き直す．
+$j,k$の$n$桁の2進表記をそれぞれ$j_1\cdots j_n$，$k_1\cdots k_n$とする．
+各$r\in\{1,\ldots,n\}$に対し$j_r,k_r\in\{0,1\}$であり，
+\[
+  j=\sum_{r=1}^{n}j_r2^{n-r},\qquad
+  k=\sum_{r=1}^{n}k_r2^{n-r},\qquad
+  \ket{k}=\ket{k_1}\otimes\ldots\otimes\ket{k_n}
+\]
+と表せる．
+式\eqref{eq:qft-basis}の出力は次のように書き直せる．
+\begin{align*}
+  \mathrm{QFT}(\ket{j})
+   &= \frac{1}{\sqrt{2^n}}\sum_{k=0}^{2^n-1}
+       \exp\left(\mathrm{i}\frac{2\pi kj}{2^n}\right)\ket{k} \\
+   &= \frac{1}{\sqrt{2^n}}\sum_{k_1\in\{0,1\}}\cdots\sum_{k_n\in\{0,1\}}
+       \exp\left(2\pi\mathrm{i}\sum_{r=1}^{n}\frac{jk_r}{2^r}\right)
+       \bigl(\ket{k_1}\otimes\ldots\otimes\ket{k_n}\bigr) \\
+   &= \frac{1}{\sqrt{2^n}}\sum_{k_1\in\{0,1\}}\cdots\sum_{k_n\in\{0,1\}}
+       \left[\prod_{r=1}^{n}\exp\left(2\pi\mathrm{i}\frac{jk_r}{2^r}\right)\right]
+       \bigl(\ket{k_1}\otimes\ldots\otimes\ket{k_n}\bigr) \\
+   &= \frac{1}{\sqrt{2^n}}\sum_{k_1\in\{0,1\}}\cdots\sum_{k_n\in\{0,1\}}
+       \left[\exp\left(2\pi\mathrm{i}\frac{jk_1}{2}\right)\ket{k_1}\right]\otimes\ldots\otimes\left[\exp\left(2\pi\mathrm{i}\frac{jk_n}{2^n}\right)\ket{k_n}\right] \\
+   &= \frac{1}{\sqrt{2^n}}
+       \left[\sum_{k_1\in\{0,1\}}\exp\left(2\pi\mathrm{i}\frac{jk_1}{2}\right)\ket{k_1}\right]\otimes\ldots \otimes\left[\sum_{k_n\in\{0,1\}}\exp\left(2\pi\mathrm{i}\frac{jk_n}{2^n}\right)\ket{k_n}\right] \\
+   &= \frac{1}{\sqrt{2^n}}
+       \left[\exp(0)\ket{0}+\exp\left(2\pi\mathrm{i}\frac{j}{2}\right)\ket{1}\right]\otimes\ldots\otimes\left[\exp(0)\ket{0}+\exp\left(2\pi\mathrm{i}\frac{j}{2^n}\right)\ket{1}\right]\\
+   &= \frac{1}{\sqrt{2^n}}
+       \left[\ket{0}+\exp\left(2\pi\mathrm{i}\frac{j}{2}\right)\ket{1}\right]\otimes\ldots\otimes\left[\ket{0}+\exp\left(2\pi\mathrm{i}\frac{j}{2^n}\right)\ket{1}\right].
+\end{align*}
+
+$\dfrac{j}{2^r}$を2進表記で書き換える．括弧の右下の$2$は，括弧内が2進表記であることを示す．
+\begin{align*}
+  \frac{j}{2^r}
+   &= \frac{j_1 2^{n-1}}{2^r}+\ldots+\frac{j_n}{2^r}
+       && (\because\,\text{分配法則}) \\
+   &= \underbrace{j_1 2^{n-r-1}+\ldots+j_{n-r}}_{\text{整数部分}}
+      +\underbrace{\frac{j_{n-r+1}}{2}+\ldots+\frac{j_n}{2^r}}_{\text{小数部分}}
+       && (\because\,2^{n-1}/2^r=2^{n-r-1}) \\
+   &= \bigl(j_1\ldots j_{n-r}.j_{n-r+1}\ldots j_n\bigr)_2
+       && (\because\,\text{整数部分の2進表記}).
+\end{align*}
+したがって
+\begin{align*}
+  \mathrm{QFT}(\ket{j})
+   &= \frac{1}{\sqrt{2^n}}
+       \left[\ket{0}+\exp\left(2\pi\mathrm{i}\frac{j}{2}\right)\ket{1}\right]
+       \otimes\ldots\otimes
+       \left[\ket{0}+\exp\left(2\pi\mathrm{i}\frac{j}{2^n}\right)\ket{1}\right] \\
+   &= \frac{1}{\sqrt{2^n}}
+       \left[\ket{0}+\exp\Bigl(2\pi\mathrm{i}\,(j_1\ldots j_{n-1}.j_n)_2\Bigr)\ket{1}\right]
+       \otimes\ldots\otimes
+       \left[\ket{0}+\exp\Bigl(2\pi\mathrm{i}\,(0.j_1\ldots j_n)_2\Bigr)\ket{1}\right]
+\end{align*}
+となる．
+ここで，$e^{2\pi\mathrm{i}}=1$であるため，指数関数の値は$j/2^r$の小数部分だけで決まる．
+したがって，量子フーリエ変換を行うには
+\begin{equation}
+  \label{eq:qft-product-state}
+  \begin{aligned}[t]
+    \ket{j}&\xrightarrow{\mathrm{QFT}}
+      \frac{1}{\sqrt{2^n}}\left[\ket{0}+\exp\bigl(2\pi\mathrm{i}\,(0.j_n)_2\bigr)\ket{1}\right]
+      \otimes\ldots\otimes
+      \left[\ket{0}+\exp\bigl(2\pi\mathrm{i}\,(0.j_1\ldots j_n)_2\bigr)\ket{1}\right]
+  \end{aligned}
+\end{equation}
+といった変換を構成することになる．
+
+\subsection{量子回路の構成}
+式\eqref{eq:qft-product-state}を実現するため，まずアダマールゲート$H$の計算基底状態への作用を考える．
+第\ref{sec:gates-composite}節で示したように，計算基底への作用は次のとおりである．
+\[
+  H\ket{0}=\frac{\ket{0}+\ket{1}}{\sqrt{2}},\qquad
+  H\ket{1}=\frac{\ket{0}-\ket{1}}{\sqrt{2}}.
+\]
+この2つの場合をまとめると，$m\in\{0,1\}$に対して，
+\begin{align*}
+  H\ket{m}
+   &= \frac{1}{\sqrt{2}}\left(\ket{0}+(-1)^m\ket{1}\right) \\
+   &= \frac{1}{\sqrt{2}}\left(\ket{0}+\exp(\pi\mathrm{i}m)\ket{1}\right)
+       && (\because\,e^{\pi\mathrm{i}}=-1) \\
+   &= \frac{1}{\sqrt{2}}\left(\ket{0}+\exp\bigl(2\pi\mathrm{i}\,(0.m)_2\bigr)\ket{1}\right)
+       && (\because\,(0.m)_2=m/2)
+\end{align*}
+となる．
+
+$n=1$のときは，$H$によって式\eqref{eq:qft-product-state}の変換が得られる．
+$n\geq2$のときは，$H$に加え，$\ell\in\{2,\ldots,n\}$に対する位相ゲート
+\[
+  R_\ell\coloneq
+  \begin{pmatrix}
+    1 & 0 \\
+    0 & \exp\left(2\pi\mathrm{i}/2^\ell\right)
+  \end{pmatrix}
+  \in\mathbb{C}^{2\times2}
+\]
+を用いる．
+式\eqref{eq:qft-product-state}の出力を得るため，第1量子ビットから順に処理する．
+
+\begin{enumerate}
+  \item 第1量子ビットから$\dfrac{\ket{0}+\exp\bigl(2\pi\mathrm{i}\,(0.j_1j_2\ldots j_n)_2\bigr)\ket{1}}{\sqrt{2}}$の状態を作る．
+        $H$を第1量子ビットに作用させると，全体は次の状態になる．
+        \[
+          \ket{j_1\ldots j_n}\xrightarrow{H}
+          \frac{\ket{0}+\exp\bigl(2\pi\mathrm{i}\,(0.j_1)_2\bigr)\ket{1}}{\sqrt{2}}
+          \otimes\ket{j_2\ldots j_n}.
+        \]
+        第2量子ビットを制御とする制御$R_2$ゲートを第1量子ビットに作用させる．
+        $j_2=0$なら位相は変わらず，$j_2=1$なら第1量子ビットに$R_2$が作用する．
+        この作用は次のように表せる．
+        \begin{align*}
+          &\frac{\ket{0}+\exp\bigl(2\pi\mathrm{i}\,(0.j_1)_2\bigr)\ket{1}}{\sqrt{2}}
+           \otimes\ket{j_2\ldots j_n} \\
+          &\quad\xrightarrow{\text{制御 }R_2}
+           \frac{\ket{0}+\exp\bigl(2\pi\mathrm{i}\,(0.j_1j_2)_2\bigr)\ket{1}}{\sqrt{2}}
+           \otimes\ket{j_2\ldots j_n}.
+        \end{align*}
+        $n\geq3$では，第$\ell$量子ビットを制御とする$R_\ell$を$\ell=3,\ldots,n$の順に作用させる．
+        第1量子ビットの処理後の全体の状態は
+        \[
+          \frac{\ket{0}+\exp\bigl(2\pi\mathrm{i}\,(0.j_1\ldots j_n)_2\bigr)\ket{1}}{\sqrt{2}}
+          \otimes\ket{j_2\ldots j_n}
+        \]
+        となる．
+
+  \item 第2量子ビットに$H$を作用させると，全体の状態は
+        \[
+          \frac{\ket{0}+\exp\bigl(2\pi\mathrm{i}\,(0.j_1\ldots j_n)_2\bigr)\ket{1}}{\sqrt{2}}
+          \otimes\frac{\ket{0}+\exp\bigl(2\pi\mathrm{i}\,(0.j_2)_2\bigr)\ket{1}}{\sqrt{2}}
+          \otimes\ket{j_3\ldots j_n}
+        \]
+        となる．
+        $n\geq3$では，第3量子ビットを制御とする制御$R_2$ゲートを第2量子ビットに作用させる．
+        全体の状態は
+        \[
+          \frac{\ket{0}+\exp\bigl(2\pi\mathrm{i}\,(0.j_1\ldots j_n)_2\bigr)\ket{1}}{\sqrt{2}}
+          \otimes\frac{\ket{0}+\exp\bigl(2\pi\mathrm{i}\,(0.j_2j_3)_2\bigr)\ket{1}}{\sqrt{2}}
+          \otimes\ket{j_3\ldots j_n}
+        \]
+        となる．第4量子ビット以降があれば，それらを制御とする$R_3,\ldots,R_{n-1}$を順に作用させる．
+        第2量子ビットの処理後の状態は
+        \[
+          \frac{\ket{0}+\exp\bigl(2\pi\mathrm{i}\,(0.j_1\ldots j_n)_2\bigr)\ket{1}}{\sqrt{2}}
+          \otimes\frac{\ket{0}+\exp\bigl(2\pi\mathrm{i}\,(0.j_2\ldots j_n)_2\bigr)\ket{1}}{\sqrt{2}}
+          \otimes\ket{j_3\ldots j_n}
+        \]
+        となる．
+
+  \item 残りの量子ビットにも同様に操作を行う．
+        すべての量子ビットの処理後の状態は
+        \[
+          \frac{\ket{0}+\exp\bigl(2\pi\mathrm{i}\,(0.j_1\ldots j_n)_2\bigr)\ket{1}}{\sqrt{2}}
+          \otimes\ldots\otimes
+          \frac{\ket{0}+\exp\bigl(2\pi\mathrm{i}\,(0.j_n)_2\bigr)\ket{1}}{\sqrt{2}}
+        \]
+        である．この状態の因子は式\eqref{eq:qft-product-state}と逆順に並んでいる．
+        最後に，$r\in\{1,\ldots,\lfloor n/2\rfloor\}$について第$r$量子ビットと第$(n-r+1)$量子ビットをSWAPゲートで交換すると，式\eqref{eq:qft-product-state}の出力が得られる．
+        回路図は図\ref{fig:qft-circuit}のようになる．
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/03-quantum-subroutines/qft-circuit.pdf}
+  \caption{$n$量子ビットの量子フーリエ変換回路．}
+  \label{fig:qft-circuit}
+\end{figure}
+
+\begin{defi}[量子フーリエ変換]
+  \label{def:quantum-fourier-transform}
+  $n\in\mathbb{Z}_{>0}$とする．ユニタリ写像$\mathrm{QFT}_n\colon(\mathbb{C}^2)^{\otimes n}\to(\mathbb{C}^2)^{\otimes n}$を，次のように定める．
+  \[
+    \mathrm{QFT}_n\ket{j}\coloneq
+    \frac{1}{\sqrt{2^n}}\bigotimes_{r=1}^{n}
+    \left[\ket{0}+\exp\bigl(2\pi\mathrm{i}\,(0.j_{n-r+1}\ldots j_n)_2\bigr)\ket{1}\right].
+  \]
+\end{defi}

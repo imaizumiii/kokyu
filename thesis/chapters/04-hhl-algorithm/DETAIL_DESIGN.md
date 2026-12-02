@@ -1,6 +1,6 @@
 # 第4章「量子線形方程式とHHLアルゴリズム」詳細設計
 
-状態：4.1〜4.6の本文初稿を作成済み。4.4に正しさの定理と2次元の具体例を実装した。
+状態：現行本文は4.1「量子線形方程式問題」と4.2「HHLの手順と正しさ」の量子位相推定まで。以下の設計には旧6節案も含む。現行本文の節番号とファイル名は「原稿ファイル設計」を参照する。
 
 ## 章の役割
 
@@ -114,13 +114,13 @@ A^{-1}|b\rangle=\sum_j\frac{\beta_j}{\lambda_j}|u_j\rangle
 | 位相レジスタ \(P\) | \(|0\rangle_P^{\otimes m}\) | 固有値の近似値を保持する |
 | 補助量子ビット \(R\) | \(|0\rangle_R\) | 逆固有値に比例する振幅を作り、成功成分を選ぶ |
 
-レジスタの並びを本文と回路図で \(P,S,R\) など一つに固定する。以下の式でも同じ順序を使う。
+レジスタの並びは、本文と回路図で \(S,P,R\) の順にそろえる。以下の式でも同じ順序を使う。
 
 ### 手順0：入力の準備
 
 \[
-|0\rangle_P^{\otimes m}|b\rangle_S|0\rangle_R
-=\sum_j\beta_j|0\rangle_P^{\otimes m}|u_j\rangle_S|0\rangle_R.
+|b\rangle_S|0\rangle_P^{\otimes m}|0\rangle_R
+=\sum_j\beta_j|u_j\rangle_S|0\rangle_P^{\otimes m}|0\rangle_R.
 \]
 
 線形性による展開であり、固有基底を実際に古典計算して入力する手順ではないことを明記する。
@@ -129,7 +129,7 @@ A^{-1}|b\rangle=\sum_j\frac{\beta_j}{\lambda_j}|u_j\rangle
 
 \(U=e^{iAt}\) に対する位相推定を実行し、理想的には
 \[
-\sum_j\beta_j|\widetilde\lambda_j\rangle_P|u_j\rangle_S|0\rangle_R
+\sum_j\beta_j|u_j\rangle_S|\widetilde\lambda_j\rangle_P|0\rangle_R
 \]
 を得る。位相から固有値への換算規約と固定小数点・符号表現を明記する。
 
@@ -151,7 +151,7 @@ A^{-1}|b\rangle=\sum_j\frac{\beta_j}{\lambda_j}|u_j\rangle
 
 回転後に位相推定の逆回路を作用させる。固有値が正確に表現される理想的な場合には、位相レジスタが \(|0\rangle^{\otimes m}\) に戻り、
 \[
-\sum_j\beta_j|0\rangle_P^{\otimes m}|u_j\rangle_S
+\sum_j\beta_j|u_j\rangle_S|0\rangle_P^{\otimes m}
 \left(
 \sqrt{1-\frac{C^2}{\lambda_j^2}}|0\rangle_R
 +\frac{C}{\lambda_j}|1\rangle_R
@@ -193,7 +193,7 @@ C\sum_j\frac{\beta_j}{\lambda_j}|u_j\rangle
 2. 位相推定後の状態を各固有成分について書く。
 3. 制御回転後の成功成分と失敗成分を分ける。
 4. 逆位相推定が位相レジスタだけを初期状態へ戻す理由を、各 \(j\) の成分と線形性から示す。
-5. 測定射影 \(I_P\otimes I_S\otimes|1\rangle\langle1|_R\) を明記して成功成分を取り出す。
+5. 測定射影 \(I_S\otimes I_P\otimes|1\rangle\langle1|_R\) を明記して成功成分を取り出す。
 6. 成功成分が \(CA^{-1}|b\rangle\) に等しいことをスペクトル分解から示す。
 7. 条件付き状態の規格化で定数 \(C\) が消えることを示す。
 
@@ -348,20 +348,13 @@ p
 
 ## 原稿ファイル設計
 
-| ファイル | 内容 | 予定ラベル |
+| ファイル | 内容 | 状態 |
 | --- | --- | --- |
-| `chapter.tex` | 章見出しと節ファイルの読込み | `chap:hhl` |
-| `01-linear-algebra-in-ml.tex` | 4.1 | `sec:linear-algebra-ml` |
-| `02-quantum-linear-systems.tex` | 4.2 | `sec:qlsp` |
-| `03-hhl-construction.tex` | 4.3 | `sec:hhl-construction` |
-| `04-hhl-correctness.tex` | 4.4.1 | `sec:hhl-correctness` |
-| `04-example-two-dimensional.tex` | 4.4.2 | `sec:hhl-example-2d` |
-| `05-success-probability.tex` | 4.5 | `sec:hhl-success-probability` |
-| `06-precision-and-complexity.tex` | 4.6 | `sec:hhl-precision-complexity` |
+| `chapter.tex` | 章見出しと節ファイルの読込み | 現行 |
+| `01-quantum-linear-systems.tex` | 4.1 量子線形方程式問題 | 出力に使用 |
+| `02-hhl-procedure.tex` | 4.2 HHLの手順と正しさ | 量子位相推定まで出力に使用 |
 
-4.4は証明と具体例を別ファイルに分け、`chapter.tex` から同じ節の二つの小節として読み込む。
-
-既存の `chapters/03-hhl-regression/` は旧原稿として残し、詳細設計の段階では変更しない。本文再構成時に必要な記述だけを上記ファイルへ移す。
+正しさの証明を含む旧稿は [archive/04-hhl-algorithm](../../archive/04-hhl-algorithm/) に保管している。
 
 ## 主な出典
 

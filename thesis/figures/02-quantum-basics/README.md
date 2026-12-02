@@ -1,6 +1,6 @@
 # 第2章の量子回路図
 
-単独の図は原稿と挿入用PDFを同じ名前で置く。`bloch-sphere` は2.3節で使用する。`three-qubit-circuit-example` は2.6.1節で使用し、2.6.4節で状態と測定結果を計算する例として参照できる。`hadamard-circuit` と `controlled-u-circuit` は個別に挿入できる回路図として保存している。
+単独の図は原稿と挿入用PDFを同じ名前で置く。`bloch-sphere` は2.3節で使用する。`three-qubit-circuit-example` は2.6.1節で使用し、2.6.4節で状態と測定結果を計算する例として参照できる。
 
 `gate-table-circuits.tex` は2.6節の表で使う小さな回路記号の共通定義である。本文の `\input` で読み込み、論文全体を組版すると各表に描画される。
 
@@ -8,8 +8,6 @@
 
 ```powershell
 pdflatex -interaction=nonstopmode -halt-on-error bloch-sphere.tex
-pdflatex -interaction=nonstopmode -halt-on-error hadamard-circuit.tex
-pdflatex -interaction=nonstopmode -halt-on-error controlled-u-circuit.tex
 pdflatex -interaction=nonstopmode -halt-on-error three-qubit-circuit-example.tex
 ```
 

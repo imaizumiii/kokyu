@@ -1,0 +1,121 @@
+\section{HHLの手順}
+\label{sec:hhl-procedure}
+
+行列$A \in \mathbb{C}^{N\times N}$の正規直交固有基底を$\{\ket{u_1},\ldots,\ket{u_N}\}$とし，
+$j\in\{1,\ldots,N\}$に対して，$\ket{u_j} \in \mathbb{C}^N$に対応する固有値を$\lambda_j \in \mathbb{R}$とする．
+定理\ref{theo:hhl-unitary-eigenvalue}より，$U\coloneq e^{2\pi\mathrm{i}A}$はユニタリ行列であり，
+\[
+  U\ket{u_j}=e^{2\pi\mathrm{i}\lambda_j}\ket{u_j}
+\]
+を満たす．$e^{2\pi\mathrm{i}\lambda_j}$は$\lambda_j$の小数部分で決まるため，
+位相から固有値を一意に定められるように$0<\lambda_j<1$と仮定する．
+必要なら，$A$と$\bm{b}$を同じ正の定数倍し，解を保ったまま固有値をこの範囲に収める．
+
+第\ref{sec:quantum-phase-estimation}節と同様に，固有値を小数点以下$t\in\mathbb{Z}_{>0}$桁の
+2進小数で正確に表せる場合を考える．$m_{j,1},\ldots,m_{j,t}\in\{0,1\}$を$\lambda_j$の各桁とし，
+\[
+  \lambda_j=(0.m_{j1}\ldots m_{jt})_2
+  =\frac{m_{j1}}{2}+\ldots+\frac{m_{jt}}{2^t}
+\]
+と書く．また，これらの桁を並べた2進整数を$m_j\coloneq(m_{j1}\ldots m_{jt})_2$とする．
+
+入力状態$\ket{\bm{b}}$を正規直交固有基底$\{\ket{u_1},\ldots,\ket{u_N}\}$で表す．定理\ref{theo:orthonormal-basis-expansion}より，
+\[
+  \ket{\bm{b}}=\sum_{j=1}^N\beta_j\ket{u_j},
+  \qquad \beta_j\coloneq\braket{u_j|\bm{b}}\in\mathbb{C}
+\]
+以下では，系レジスタ，$t$量子ビットの位相レジスタ，補助量子ビットの順に状態を書く．
+
+\begin{enumerate}
+  \item $U$を用いて量子位相推定を行う．
+        初期状態は$\ket{\bm{b}}\otimes\ket{0}^{\otimes t}\otimes\ket{0}$である．
+        第\ref{sec:quantum-phase-estimation}節より，
+        各$\ket{u_j}$に対して，
+        \[
+          \ket{u_j}\otimes\ket{0}^{\otimes t}\otimes\ket{0}
+          \longrightarrow\ket{u_j}\otimes\ket{m_j}\otimes\ket{0}
+        \]
+        となる．全体の状態は以下のように変化する．
+        \begin{equation}
+          \label{eq:hhl-after-qpe}
+          \ket{\bm{b}}\otimes\ket{0}^{\otimes t}\otimes\ket{0}
+          \longrightarrow
+          \sum_{j=1}^N\beta_j\ket{u_j}\otimes\ket{m_j}\otimes\ket{0}
+        \end{equation}
+
+  \item 固有値に応じた制御回転ゲート$R_y(\theta_j)$を作用させる．
+        式\eqref{eq:hhl-after-qpe}で得られた状態の第$n+1$から第$n+t$量子ビットを制御ビットとして第$n+t+1$量子ビットである補助量子ビットを回転させる．
+        回転角$\theta_j$は
+        \[
+          \cos\frac{\theta_j}{2}:=\sqrt{1-\frac{C^2}{\lambda_j^2}},
+          \qquad
+          \sin\frac{\theta_j}{2}:=\frac{C}{\lambda_j}
+        \]
+        を満たすよう定義する．ここで，$C$は$0<C\leq\min_{1\leq j\leq N}\lambda_j$を満たす定数である．
+        全体の状態は以下のように変化する．
+        \begin{align*}
+           & \left(I^{\otimes N} \otimes \sum_{j=0}^{2^t-1}\left(\ket{j}\bra{j}\otimes R_y(\theta_j)\right)\right)\left(\sum_{j=1}^N\beta_j\ket{u_j}\otimes\ket{m_j}\otimes\ket{0}\right) \\
+           & \quad = \sum_{j=1}^N\beta_j\ket{u_j}\otimes\ket{m_j}\otimes\left(\sqrt{1-\frac{C^2}{\lambda_j^2}}\ket{0}+\frac{C}{\lambda_j}\ket{1}\right)                                   \\
+           & \quad = \sum_{j=1}^N\beta_j\ket{u_j}\otimes\ket{m_j}\otimes\left(\cos\frac{\theta_j}{2}\ket{0}+\sin\frac{\theta_j}{2}\ket{1}\right)
+        \end{align*}
+
+  \item 振幅増幅を行う．
+        手順2で得られた全体の状態を$\ket{\Psi_2}$とする．
+        \[
+          \ket{\psi_0}\coloneq \sum_{j=1}^N\beta_j\ket{u_j}\otimes\ket{m_j}\otimes\cos\frac{\theta_j}{2}\ket{0} ,\quad
+          \ket{\psi_1}\coloneq \sum_{j=1}^N\beta_j\ket{u_j}\otimes\ket{m_j}\otimes\sin\frac{\theta_j}{2}\ket{1}
+        \]
+        と定義し，$\ket{\Psi_2}= \ket{\psi_0}+\ket{\psi_1}$と表す．
+        規格化のため，
+        \[
+          \ket{\psi_0'}\coloneq \frac{\ket{\psi_0}}{\sqrt{1-\braket{\psi_1|\psi_1}}} ,
+          \quad
+          \ket{\psi_1'}\coloneq \frac{\ket{\psi_1}}{\sqrt{\braket{\psi_1|\psi_1}}}
+        \]
+        と定義しなおす．
+        $\varphi\in(0,\pi/2)$を
+        \[
+          \cos\varphi\coloneq\sqrt{1-\braket{\psi_1|\psi_1}},
+          \qquad
+          \sin\varphi\coloneq\sqrt{\braket{\psi_1|\psi_1}}
+        \]
+        で定めると
+        \[
+          \ket{\Psi_2}=\cos\varphi\ket{\psi_0'}+\sin\varphi\ket{\psi_1'}
+        \]
+        と表せる．
+
+        第\ref{sec:grover-algorithm}節と同様に，
+        ユニタリ行列$U_w, U_s$をそれぞれ
+        \begin{align*}
+          U_w &\coloneq (I_N\otimes I_{2^t}\otimes I_2)-2\ket{\psi_1'}\bra{\psi_1'},\\
+          U_s &\coloneq 2\ket{\Psi_2}\bra{\Psi_2}-(I_N\otimes I_{2^t}\otimes I_2)
+        \end{align*}
+        と定める．
+        $U_wU_s$を$k \in \mathbb{Z}_{>0}$回作用させると，全体の状態は以下のように変化する．
+        \begin{align*}
+          (U_wU_s)^k\ket{\Psi_2} = \cos\bigl((2k+1)\varphi\bigr)\ket{\psi_0'} + \sin\bigl((2k+1)\varphi\bigr)\ket{\psi_1'}
+        \end{align*}
+  \item 補助量子ビットを測定する．
+        手順3で得られた全体の状態を$\ket{\Psi_3}$とする．
+        $\ket{\psi_1'}\bra{\psi_1'}$を観測量として測定を行うと，測定を行った後の状態は
+        \begin{align*}
+          \frac{\ket{\psi_1'}\bra{\psi_1'}\ket{\Psi_3}}{\sqrt{\bra{\Psi_3}\ket{\psi_1'}\bra{\psi_1'}\ket{\Psi_3}}} = \ket{\psi_1'} &= \frac{\ket{\psi_1}}{\sqrt{\braket{\psi_1|\psi_1}}} \\
+          &=\frac{1}{\sqrt{\braket{\psi_1|\psi_1}}} \sum_{j=1}^{N} \beta_j \ket{u_j}\otimes\ket{m_j}\otimes\sin\frac{\theta_j}{2}\ket{1} \\
+          &=\frac{1}{\sqrt{\sum_{j=1}^{N} \frac{|\beta_j|^2}{\lambda_j^2}}}\sum_{j=1}^{N} \frac{\beta_j}{\lambda_j} \ket{u_j}\otimes\ket{m_j}\otimes\ket{1}
+        \end{align*}
+
+  \item 逆量子位相推定を作用させる．
+        各$j$に対して，
+        \[
+          \ket{u_j}\otimes\ket{m_j}\otimes\ket{0}
+          \longrightarrow
+          \ket{u_j}\otimes\ket{0}^{\otimes t}\otimes\ket{0}
+        \]
+        となる．全体の状態は以下のように変化する．
+        \begin{align*}
+          \frac{1}{\displaystyle\sqrt{\sum_{j=1}^{N} \frac{|\beta_j|^2}{\lambda_j^2}}}\sum_{j=1}^{N} \frac{\beta_j}{\lambda_j} \ket{u_j}\otimes\ket{m_j}\otimes\ket{1}
+          \longrightarrow
+          \frac{1}{\displaystyle\sqrt{\sum_{j=1}^{N} \frac{|\beta_j|^2}{\lambda_j^2}}}\sum_{j=1}^{N} \frac{\beta_j}{\lambda_j} \ket{u_j}\otimes\ket{0}^{\otimes t}\otimes\ket{1}
+        \end{align*}
+\end{enumerate}

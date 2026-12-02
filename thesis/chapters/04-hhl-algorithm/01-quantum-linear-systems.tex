@@ -1,0 +1,87 @@
+\section{量子線形方程式問題}
+\label{sec:quantum-linear-system-problem}
+
+$n\in\mathbb{Z}_{>0}$，$N=2^n$とする．
+エルミート行列$A\in\mathbb{C}^{N\times N}$と，
+零でないベクトル$\bm{b}\in\mathbb{C}^{N}$が与えられたとする．
+ここでは，$A$の固有値はすべて正であると仮定する．
+このとき，連立一次方程式
+\[
+  A\bm{x}=\bm{b}
+\]
+はただ一つの解$\bm{x}=A^{-1}\bm{b}$をもつ．
+
+$j\in\{0,\ldots,N-1\}$に対し，$b_j$と$x_j$をそれぞれ$\bm{b}$と$\bm{x}$の成分とし，
+$\ket{j}$を$n$量子ビットの計算基底ベクトルとする．
+ベクトル$\bm{b}$と$\bm{x}$を規格化し，その成分を確率振幅とする量子状態を
+\[
+  \ket{\bm{b}}\coloneq\frac{1}{\lVert\bm{b}\rVert}\sum_{j=0}^{N-1}b_j\ket{j},
+  \qquad
+  \ket{\bm{x}}\coloneq\frac{1}{\lVert\bm{x}\rVert}\sum_{j=0}^{N-1}x_j\ket{j}
+\]
+と定める．
+
+量子線形方程式問題の目的は，行列$A$と入力状態$\ket{\bm{b}}$が与えられたとき，
+解を表す量子状態
+\begin{equation}
+  \label{eq:qlsp-target-state}
+  \ket{\bm{x}}=\frac{A^{-1}\ket{\bm{b}}}{\lVert A^{-1}\ket{\bm{b}}\rVert}
+\end{equation}
+を生成することである．
+
+$A$はエルミート行列であるので，$A$の正規直交固有基底
+$\{\ket{u_1},\ldots,\ket{u_N}\}$をとることができる．
+固有方程式$A\ket{u_j}=\lambda_j\ket{u_j}$の両辺に左から$A^{-1}$を掛け，
+$\lambda_j$で割ると$A^{-1}\ket{u_j}=\lambda_j^{-1}\ket{u_j}$を得る．
+\begin{align*}
+  \bm{b} &= \sum_{j=1}^N \braket{u_j|\bm{b}}\ket{u_j},\\
+  A^{-1}\bm{b}
+    &= \sum_{j=1}^N \braket{u_j|\bm{b}} A^{-1}\ket{u_j}\\
+    &= \sum_{j=1}^N \lambda_j^{-1}\braket{u_j|\bm{b}}\ket{u_j}．
+\end{align*}
+
+\begin{defi}[行列指数関数]
+  $N$次正方行列$A\in\mathbb{C}^{N\times N}$に対し，
+  \[
+    e^A\coloneq\sum_{k=0}^{\infty}\frac{A^k}{k!}
+    =I_N+A+\frac{A^2}{2!}+\frac{A^3}{3!}+\cdots
+  \]
+  と定める．ここで，$A^0=I_N$とする．
+\end{defi}
+
+
+
+\begin{theo}[エルミート行列の指数関数と固有値]
+  \label{theo:hhl-unitary-eigenvalue}
+  $N\in\mathbb{Z}_{>0}$とし，$A\in\mathbb{C}^{N\times N}$をエルミート行列とする．
+  $U\coloneq e^{2\pi\mathrm{i}A}\in\mathbb{C}^{N\times N}$とおく．
+  このとき，$A$の固有値$\lambda\in\mathbb{R}$に属する固有ベクトル$\ket{u}\in\mathbb{C}^N$は，
+  $U$の固有値$e^{2\pi\mathrm{i}\lambda}$に属する固有ベクトルでもある．
+  また，$U$はユニタリ行列である．
+\end{theo}
+
+\begin{proof}
+  仮定より$A\ket{u}=\lambda\ket{u}$であり，$r\in\mathbb{Z}_{\geq 0}$に対して
+  $A^r\ket{u}=\lambda^r\ket{u}$である．
+  行列指数関数の定義より，
+  \begin{align*}
+    U\ket{u}
+      &= \sum_{r=0}^{\infty}\frac{(2\pi\mathrm{i})^r}{r!}A^r\ket{u}\\
+      &= \left(\sum_{r=0}^{\infty}\frac{(2\pi\mathrm{i}\lambda)^r}{r!}\right)\ket{u}\\
+      &= e^{2\pi\mathrm{i}\lambda}\ket{u}
+  \end{align*}
+  となる．
+  定理\ref{theo:spectral-decomposition}より，$A$の正規直交固有基底をなす
+  $\ket{u_1},\ldots,\ket{u_N}\in\mathbb{C}^N$をとる．
+  対応する固有値を$\lambda_1,\ldots,\lambda_N\in\mathbb{R}$とする．
+  $j,k\in\{1,\ldots,N\}$に対し，この基底での$U^\dagger U$の成分は
+  \begin{align*}
+    \bra{u_j}U^\dagger U\ket{u_k}
+      &= \overline{e^{2\pi\mathrm{i}\lambda_j}}\,
+         e^{2\pi\mathrm{i}\lambda_k}\braket{u_j|u_k}\\
+      &= e^{2\pi\mathrm{i}(\lambda_k-\lambda_j)}\delta_{jk} \\
+      &= \delta_{jk} = \braket{u_j|u_k}
+  \end{align*}
+  であり，$U^\dagger U=I_N$を得る．$U$は正方行列なので$U^\dagger=U^{-1}$であり，
+  $UU^\dagger=I_N$も成り立つ．よって，$U$はユニタリ行列である．
+\end{proof}

@@ -1,0 +1,99 @@
+\section{グローバーのアルゴリズム}
+\label{sec:grover-algorithm}
+
+グローバーの検索アルゴリズムとは，$N (\in \mathbb{Z}_{>0})$個の整列化されていないデータから特定のデータを探索するための量子アルゴリズムである．
+
+$N$を$2$の正の整数乗とし，$n := \log_2 N$とする．各データに$n$桁のビット列$x=x_1\ldots x_n\in\{0,1\}^n$を割り当てる．
+探索条件を満たすデータは$M\in\{1,\ldots,N-1\}$個あるとする．
+
+\begin{enumerate}
+  \item $n$個の量子ビットをすべて$\ket{0}$に初期化し，それぞれにアダマールゲート$H$を作用させる．
+        $H\ket{0}=(\ket{0}+\ket{1})/\sqrt{2}$より，初期状態は次のように変化する．
+        \begin{align*}
+          H^{\otimes n}\ket{0}^{\otimes n}
+          &=\bigl(H\ket{0}\bigr)^{\otimes n} \\
+          &=\frac{1}{\sqrt{2^n}}
+            \bigl(\ket{0}+\ket{1}\bigr)\otimes\ldots\otimes
+            \bigl(\ket{0}+\ket{1}\bigr) \\
+          &=\frac{1}{\sqrt{N}}\sum_{x\in\{0,1\}^n}\ket{x}
+        \end{align*}
+        この状態を$\ket{s}$と定義する．
+
+  \item 解に対応する状態の位相を反転するオラクル$U_w$を定める．
+        解のラベルの集合を$\mathcal{S}\subseteq\{0,1\}^n$とし，その要素数を$|\mathcal{S}|=M$とする．
+        $(\mathbb{C}^2)^{\otimes n}$上の恒等写像を$I_N$とし，ユニタリ写像$U_w\colon(\mathbb{C}^2)^{\otimes n}\to(\mathbb{C}^2)^{\otimes n}$を次のように定める．
+        \[
+          U_w\coloneq I_N-2\sum_{x\in\mathcal{S}}\ket{x}\bra{x}
+        \]
+        これを作用させると，解に対応する状態の符号が反転することがわかる．
+        \[
+          U_w\ket{x}=
+          \begin{cases}
+            \ket{x} & (x\notin\mathcal{S})\\
+            -\ket{x} & (x\in\mathcal{S})
+          \end{cases}
+        \]
+        したがって，全体の状態は次のように変化する．
+        \[
+          U_w\Bigl(\frac{1}{\sqrt{N}}\sum_{x\in\{0,1\}^n}\ket{x}\Bigr)
+          =\frac{1}{\sqrt{N}}\sum_{x\notin\mathcal{S}}\ket{x}
+           -\frac{1}{\sqrt{N}}\sum_{x\in\mathcal{S}}\ket{x}
+        \]
+        $\ket{\alpha}, \ket{\beta}$を次のように定義する．
+        \[
+        \ket{\alpha}:=\frac{1}{\sqrt{N-M}}\sum_{x\notin\mathcal{S}}\ket{x}
+        ,\quad
+        \ket{\beta}:=\frac{1}{\sqrt{M}}\sum_{x\in\mathcal{S}}\ket{x}
+        \]
+        全体の状態は
+        \[
+        \sqrt{\frac{N-M}{N}}\ket{\alpha}-\sqrt{\frac{M}{N}}\ket{\beta}
+        \]
+        であり，$\ket{s}$は次のように表せる．
+        \[
+        \ket{s}=\sqrt{\frac{N-M}{N}}\ket{\alpha}+\sqrt{\frac{M}{N}}\ket{\beta}
+        \]
+        $\cos\theta:=\sqrt{\frac{N-M}{N}},\sin\theta:=\sqrt{\frac{M}{N}}$とおくと，$\ket{s}$は
+        \[
+        \ket{s}=\cos\theta\ket{\alpha}+\sin\theta\ket{\beta}
+        \]
+        と表せる．
+  \item $\ket{s}$を対称軸にした反転操作$U_s$を以下のように定義する．
+        \[
+          U_s\coloneq 2\ket{s}\bra{s}-I_N
+        \]
+        $U_s$を作用させる．$\braket{s|\alpha}=\cos\theta,\braket{s|\beta}=\sin\theta$であるため，全体の状態は次のように変化する．
+        \begin{align*}
+          U_s\bigl(\cos\theta\ket{\alpha}-\sin\theta\ket{\beta}\bigr)
+          &=\bigl(2\ket{s}\bra{s}-I_N\bigr)
+            \bigl(\cos\theta\ket{\alpha}-\sin\theta\ket{\beta}\bigr) \\
+          &=2\ket{s}\bigl(\cos\theta\braket{s|\alpha}
+            -\sin\theta\braket{s|\beta}\bigr)
+            -\cos\theta\ket{\alpha}+\sin\theta\ket{\beta} \\
+          &=2(\cos^2\theta-\sin^2\theta)
+            \bigl(\cos\theta\ket{\alpha}+\sin\theta\ket{\beta}\bigr) -\cos\theta\ket{\alpha}+\sin\theta\ket{\beta} \\
+          &=\bigl(4\cos^3\theta-3\cos\theta\bigr)\ket{\alpha}
+            +\bigl(3\sin\theta-4\sin^3\theta\bigr)\ket{\beta} \\
+          &=\cos(3\theta)\ket{\alpha}+\sin(3\theta)\ket{\beta}
+        \end{align*}
+
+  \item 手順2と手順3を合わせて1回の反復とする．
+        任意の$\varphi\in\mathbb{R}$に対し，
+        \begin{align*}
+          U_sU_w\bigl(\cos\varphi\ket{\alpha}+\sin\varphi\ket{\beta}\bigr)
+          &=U_s\bigl(\cos\varphi\ket{\alpha}-\sin\varphi\ket{\beta}\bigr) \\
+          &=2(\cos\theta\cos\varphi-\sin\theta\sin\varphi)\ket{s} \\
+          &\quad-\cos\varphi\ket{\alpha}+\sin\varphi\ket{\beta} \\
+          &=2\cos(\theta+\varphi)\ket{s}
+            -\cos\varphi\ket{\alpha}+\sin\varphi\ket{\beta} \\
+          &=\cos(\varphi+2\theta)\ket{\alpha}
+            +\sin(\varphi+2\theta)\ket{\beta}
+        \end{align*}
+        である．そのため，1回の反復で角度が$2\theta$増幅する．
+        したがって，$k$回の反復後の状態は
+        \begin{align*}
+          (U_sU_w)^k\ket{s} =\cos\bigl((2k+1)\theta\bigr)\ket{\alpha}
+            +\sin\bigl((2k+1)\theta\bigr)\ket{\beta}
+        \end{align*}
+        となる．
+\end{enumerate}

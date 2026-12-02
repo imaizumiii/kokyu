@@ -1,0 +1,119 @@
+\section{量子位相推定}
+\label{sec:quantum-phase-estimation}
+
+$n\in\mathbb{Z}_{>0}$とする．ユニタリ写像
+$U\colon(\mathbb{C}^2)^{\otimes n}\to(\mathbb{C}^2)^{\otimes n}$と，
+その規格化された固有ベクトル$\ket{\psi}\in(\mathbb{C}^2)^{\otimes n}$が与えられたとする．
+量子位相推定（QPE）の目的は，
+\[
+  U\ket{\psi}=\exp(\mathrm{i}\lambda)\ket{\psi},\qquad \lambda\in[0,2\pi)
+\]
+を満たす$\lambda$を求めることである．
+
+ここでは，$\lambda/(2\pi)$が小数点以下$t\in\mathbb{Z}_{>0}$桁の2進小数で表せる場合を扱う．
+$j_1,\ldots,j_t\in\{0,1\}$をその各桁とし，
+\[
+  \frac{\lambda}{2\pi}=(0.j_1\ldots j_t)_2
+  =\frac{j_1}{2}+\ldots+\frac{j_t}{2^t}
+\]
+と書く．
+
+\begin{enumerate}
+  \item $t$個の補助量子ビットをすべて$\ket{0}$に初期化し，それぞれにアダマールゲート$H$を作用させる．
+        $I_{2^n}$を$(\mathbb{C}^2)^{\otimes n}$上の恒等写像とする．
+        このとき，全体の状態は次のように変化する．
+        \begin{align*}
+          \bigl(H^{\otimes t}\otimes I_{2^n}\bigr)\bigl(\ket{0}^{\otimes t}\otimes\ket{\psi}\bigr)
+           & =\ket{+}^{\otimes t}\otimes\ket{\psi} \\
+           & =\frac{1}{\sqrt{2^t}}
+            \bigl(\ket{0}+\ket{1}\bigr)\otimes\ldots\otimes
+            \bigl(\ket{0}+\ket{1}\bigr)\otimes\ket{\psi}
+        \end{align*}
+        したがって，補助量子ビットはすべての計算基底ベクトルの等重ね合わせになる．
+
+  \item まず，第1補助量子ビットを制御とする制御$U^{2^0}$ゲートを作用させる．\newline
+        $U^{2^0}\ket{\psi}=\exp\bigl(2\pi\mathrm{i}\,(0.j_1\ldots j_t)_2\bigr)\ket{\psi}$より，全体の状態は次のように変化する．
+        \begin{align*}
+          & \Bigl[I_{2^{t-1}}\otimes
+            \bigl(\ket{0}\bra{0}\otimes I_{2^n}+\ket{1}\bra{1}\otimes U^{2^0}\bigr)\Bigr]
+            \bigl(\ket{+}^{\otimes t}\otimes\ket{\psi}\bigr) \\
+          & \quad=\ket{+}^{\otimes(t-1)}\otimes\frac{1}{\sqrt{2}}
+            \bigl(\ket{0}\otimes\ket{\psi}+\ket{1}\otimes U^{2^0}\ket{\psi}\bigr) \\
+          & \quad=\ket{+}^{\otimes(t-1)}\otimes\frac{1}{\sqrt{2}}
+            \Bigl(\ket{0}\otimes\ket{\psi}
+            +\ket{1}\otimes\bigl(\exp\bigl(2\pi\mathrm{i}\,(0.j_1\ldots j_t)_2\bigr)\ket{\psi}\bigr)\Bigr) \\
+          & \quad=\ket{+}^{\otimes(t-1)}\otimes
+            \frac{\ket{0}+\exp\bigl(2\pi\mathrm{i}\,(0.j_1\ldots j_t)_2\bigr)\ket{1}}{\sqrt{2}}
+            \otimes\ket{\psi}
+        \end{align*}
+
+        次に第2補助量子ビットを制御とする制御$U^{2^1}$ゲートを作用させる．固有方程式より，
+        \begin{align*}
+          U^{2^1}\ket{\psi}
+          &=UU\ket{\psi}
+          =U\Bigl(\exp\bigl(2\pi\mathrm{i}\,(0.j_1\ldots j_t)_2\bigr)\ket{\psi}\Bigr) \\
+          &=\exp\bigl(2\pi\mathrm{i}\,(j_1.j_2\ldots j_t)_2\bigr)\ket{\psi} \\
+          &=\exp\bigl(2\pi\mathrm{i}\,(0.j_2\ldots j_t)_2\bigr)\ket{\psi}
+        \end{align*}
+        となる．
+
+        この制御ゲートを作用させると，全体の状態は次のように変化する．
+        \begin{align*}
+          & \Bigl[I_{2^{t-2}}\otimes
+            \bigl(\ket{0}\bra{0}\otimes I_2\otimes I_{2^n}
+            +\ket{1}\bra{1}\otimes I_2\otimes U^{2^1}\bigr)\Bigr] \\
+          & \qquad{}\times\Biggl(\ket{+}^{\otimes(t-2)}\otimes\ket{+}\otimes
+            \frac{\ket{0}+\exp\bigl(2\pi\mathrm{i}\,(0.j_1\ldots j_t)_2\bigr)\ket{1}}{\sqrt{2}}
+            \otimes\ket{\psi}\Biggr) \\
+          & \quad=\ket{+}^{\otimes(t-2)}\otimes\frac{1}{2}
+            \Bigl[\ket{0}\otimes\bigl(\ket{0}+\exp\bigl(2\pi\mathrm{i}\,(0.j_1\ldots j_t)_2\bigr)\ket{1}\bigr)\otimes\ket{\psi}\\
+          & \qquad+\ket{1}\otimes\bigl(\ket{0}+\exp\bigl(2\pi\mathrm{i}\,(0.j_1\ldots j_t)_2\bigr)\ket{1}\bigr)\otimes U^{2^1}\ket{\psi}
+            \Bigr] \displaybreak[1]\\
+          & \quad=\ket{+}^{\otimes(t-2)}\otimes\frac{1}{2}
+            \Bigl[\ket{0}\otimes\bigl(\ket{0}+\exp\bigl(2\pi\mathrm{i}\,(0.j_1\ldots j_t)_2\bigr)\ket{1}\bigr)\otimes\ket{\psi}\\
+          & \qquad+\ket{1}\otimes\bigl(\ket{0}+\exp\bigl(2\pi\mathrm{i}\,(0.j_1\ldots j_t)_2\bigr)\ket{1}\bigr)
+            \otimes\bigl(\exp\bigl(2\pi\mathrm{i}\,(0.j_2\ldots j_t)_2\bigr)\ket{\psi}\bigr)
+            \Bigr] \\
+          & \quad=\ket{+}^{\otimes(t-2)}\otimes
+            \frac{\ket{0}+\exp\bigl(2\pi\mathrm{i}\,(0.j_2\ldots j_t)_2\bigr)\ket{1}}{\sqrt{2}}\otimes\frac{\ket{0}+\exp\bigl(2\pi\mathrm{i}\,(0.j_1\ldots j_t)_2\bigr)\ket{1}}{\sqrt{2}}
+            \otimes\ket{\psi}
+        \end{align*}
+
+        このように，$k\in\{1,\ldots,t\}$に対し，$k$の小さい順に，第$k$補助量子ビットを制御とする制御$U^{2^{k-1}}$ゲートを作用させる．
+       すべての制御ゲートを作用させた後の全体の状態は次のよう変化する．
+        \begin{align*}
+          &\frac{\ket{0}+\exp\bigl(2\pi\mathrm{i}\,(0.j_t)_2\bigr)\ket{1}}{\sqrt{2}}
+          \otimes\ldots\otimes
+          \frac{\ket{0}+\exp\bigl(2\pi\mathrm{i}\,(0.j_1\ldots j_t)_2\bigr)\ket{1}}{\sqrt{2}}
+          \otimes\ket{\psi} \\
+          &\quad = \frac{1}{\sqrt{2^t}}\bigotimes_{r=1}^{t}
+            \left[\ket{0}+\exp\bigl(2\pi\mathrm{i}\,(0.j_{t-r+1}\ldots j_t)_2\bigr)\ket{1}\right]
+            \otimes\ket{\psi}
+        \end{align*}
+        定義\ref{def:quantum-fourier-transform}より，全体の状態は
+        \[
+          \bigl(\mathrm{QFT}_t\ket{j}\bigr)\otimes\ket{\psi}
+        \]
+        と表せる．
+
+  \item 補助量子ビットに逆量子フーリエ変換を作用させる．
+        \begin{align*}
+          \bigl(\mathrm{QFT}_t^{-1}\otimes I_{2^n}\bigr)
+            \bigl(\mathrm{QFT}_t\ket{j}\otimes\ket{\psi}\bigr) &= \bigl(\mathrm{QFT}_t^{-1}\mathrm{QFT}_t\ket{j}\bigr)
+            \otimes I_{2^n}\ket{\psi} \\
+          &=\ket{j}\otimes\ket{\psi} \\
+          &=\ket{j_1\ldots j_t}\otimes\ket{\psi}
+        \end{align*}
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.835\textwidth]{figures/03-quantum-subroutines/qpe-circuit.pdf}
+  \caption{量子位相推定（QPE）の回路．}
+  \label{fig:qpe-circuit}
+\end{figure}
+
+まとめると，QPEにより初期状態$\ket{0}^{\otimes t}\otimes\ket{\psi}$から次の状態を得ることができる．
+\[
+  \ket{0}^{\otimes t}\otimes\ket{\psi} \longrightarrow \ket{j_1\ldots j_t}\otimes\ket{\psi}
+\]
